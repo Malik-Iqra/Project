@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EventPro - Contact Us</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* Navbar */
+nav{
+    background:black;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:red;
+    font-size:24px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+/* Contact Section */
+.contact-container{
+    max-width:1000px;
+    margin:50px auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    padding:20px;
+}
+
+/* Contact Info */
+.contact-info{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.contact-info h2{
+    color:red;
+    margin-bottom:20px;
+}
+
+.contact-info p{
+    margin:15px 0;
+    font-size:18px;
+}
+
+/* Contact Form */
+.contact-form{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.contact-form h2{
+    color:red;
+    margin-bottom:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.contact-form button{
+    background:red;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.contact-form button:hover{
+    background:darkred;
+}
+
+#message{
+    margin-top:15px;
+    color:green;
+    font-weight:bold;
+}
+
+/* Footer */
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">EventPro</div>
+    <a href="index.html">Home</a>
+</nav>
+
+<!-- Contact Section -->
+<div class="contact-container">
+
+    <!-- Contact Info -->
+    <div class="contact-info">
+        <h2>Contact Information</h2>
+
+        <p>📞 +92 300 1234567</p>
+
+        <p>📧 eventpro@gmail.com</p>
+
+        <p>📍 Haripur, Pakistan</p>
+
+        <p>🕒 Mon - Sat: 9AM - 8PM</p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form">
+
+        <h2>Send Message</h2>
+
+        <input type="text" id="name" placeholder="Your Name">
+
+        <input type="email" id="email" placeholder="Your Email">
+
+        <textarea id="msg" rows="5" placeholder="Your Message"></textarea>
+
+        <button onclick="sendMessage()">Send Message</button>
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    © 2026 EventPro | All Rights Reserved
+</footer>
+
+<script>
+
+function sendMessage(){
+
+let name=document.getElementById("name").value;
+
+if(name==""){
+alert("Please enter your name");
+return;
+}
+
+document.getElementById("message").innerHTML=
+"✅ Your message has been sent successfully!";
+
+}
+
+</script>
+
+</body>
+</html>

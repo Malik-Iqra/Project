@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EventPro - Services</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #111;
+  color: white;
+}
+
+/* NAV */
+nav {
+  background: black;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.logo {
+  color: red;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* CONTAINER */
+.container {
+  padding: 30px;
+}
+
+/* CARD */
+.card {
+  background: #1e1e1e;
+  margin-bottom: 20px;
+  padding: 20px;
+  border-left: 6px solid red;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.5s;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TITLE */
+.card h2 {
+  margin: 0;
+}
+
+/* TEXT */
+.card p {
+  color: #ccc;
+}
+
+/* IMAGE */
+.card img{
+    width: 100%;
+    max-width: 700px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    margin: 15px auto;
+}
+
+.card img:hover {
+  transform: scale(1.03);
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 18px;
+  background: red;
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: darkred;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">EventPro</div>
+  <a href="index.html" style="color:white;">Home</a>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <h1>Our Services</h1>
+
+  <!-- CATERING -->
+  <div class="card">
+    <h2>Food Catering 🍽️</h2>
+    <p>We provide delicious food for weddings, birthdays and corporate events.</p>
+    <img src="food 1.jpg">
+    <a class="btn" href="book..html">Book Catering</a>
+  </div>
+
+  <!-- STAFF -->
+  <div class="card">
+    <h2>Event Staff 👨‍🍳</h2>
+    <p>Professional waiters and event staff for smooth management.</p>
+    <img src="staff.png">
+    <a class="btn" href="book..html">Hire Staff</a>
+  </div>
+
+  <!-- EVENT MANAGEMENT -->
+  <div class="card">
+    <h2>Event Management 🎉</h2>
+    <p>Complete planning and execution of your events from start to end.</p>
+    <img src="mg 1.png">
+    <a class="btn" href="book..html">Book Manager</a>
+  </div>
+
+  <!-- STALLS -->
+  <div class="card">
+    <h2>Event Stalls 🎪</h2>
+    <p>Food stalls, game stalls and decoration stalls for events.</p>
+    <img src="fd 1.jpeg">
+    <a class="btn" href="book..html">Book Stalls</a>
+  </div>
+
+</div>
+
+<script>
+
+// fade animation
+let cards = document.querySelectorAll(".card");
+
+window.onload = () => {
+  cards.forEach((card, i) => {
+    setTimeout(() => {
+      card.classList.add("show");
+    }, i * 200);
+  });
+};
+
+</script>
+
+</body>
+</html>

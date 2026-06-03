@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EventPro Bill</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:20px;
+}
+
+.box{
+width:400px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+input,select,button{
+width:100%;
+padding:10px;
+margin:8px 0;
+}
+
+button{
+background:#b30000;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#invoice{
+margin-top:15px;
+padding:15px;
+border-left:5px solid #b30000;
+background:white;
+display:none; /* IMPORTANT FIX */
+}
+
+.logo{
+width:80px;
+display:block;
+margin:auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2 style="text-align:center;">Event Booking</h2>
+
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+
+<select id="eventType">
+<option value="100000">Wedding</option>
+<option value="30000">Birthday</option>
+<option value="50000">Corporate</option>
+</select>
+
+<input type="number" id="guests" placeholder="Guests">
+
+<button onclick="generateBill()">Generate Bill</button>
+<button onclick="downloadPDF()">Download PDF</button>
+
+<!-- IMPORTANT: ALWAYS EXIST IN DOM -->
+<div id="invoice">
+
+<img class="logo" src="logo event pro.png">
+
+<h2 style="text-align:center;color:#b30000;">EventPro Invoice</h2>
+
+<hr>
+
+<p id="outName"></p>
+<p id="outEmail"></p>
+<p id="outPhone"></p>
+<p id="outGuests"></p>
+
+<hr>
+
+<h2 id="outTotal" style="text-align:center;color:#b30000;"></h2>
+
+</div>
+
+</div>
+
+<script>
+
+function generateBill(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+let price=parseInt(document.getElementById("eventType").value);
+let guests=parseInt(document.getElementById("guests").value);
+
+if(!name||!email||!phone||!price||!guests){
+alert("Fill all fields");
+return;
+}
+
+let total = price + (guests*500);
+
+// fill invoice
+document.getElementById("outName").innerHTML = "<b>Name:</b> "+name;
+document.getElementById("outEmail").innerHTML = "<b>Email:</b> "+email;
+document.getElementById("outPhone").innerHTML = "<b>Phone:</b> "+phone;
+document.getElementById("outGuests").innerHTML = "<b>Guests:</b> "+guests;
+
+document.getElementById("outTotal").innerHTML = "Total: Rs "+total;
+
+// SHOW invoice (IMPORTANT FIX)
+document.getElementById("invoice").style.display="block";
+}
+
+function downloadPDF(){
+
+let element=document.getElementById("invoice");
+
+if(element.style.display==="none" || element.innerHTML.trim()===""){
+alert("Pehle bill generate karo!");
+return;
+}
+
+html2pdf().set({
+margin:0.5,
+filename:"Event-Bill.pdf",
+image:{type:"logo event pro.png",quality:1},
+html2canvas:{
+scale:2,
+useCORS:true,
+scrollY:0
+},
+jsPDF:{format:"a4",orientation:"portrait"}
+}).from(element).save();
+
+}
+
+</script>
+
+</body>
+</html>
